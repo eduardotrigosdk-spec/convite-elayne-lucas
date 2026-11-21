@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Parisienne, Cormorant_Garamond } from 'next/font/google'
+import './formas.css'
 import './globals.css'
 
 // A caligráfica, só para os nomes e as frases de afeto. Em bloco de texto
@@ -39,14 +40,29 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#7d4530',
+  themeColor: '#e3d8cb',
   // Deixa a página usar a tela toda no celular, inclusive atrás do entalhe.
   viewportFit: 'cover',
 }
 
+// Marca o <html> antes da primeira pintura. O CSS só esconde os blocos que
+// vão entrar animados quando esta classe existe — assim, sem JavaScript o
+// convite aparece inteiro, e com JavaScript não pisca.
+const MARCA_JS = `document.documentElement.classList.add('js')`
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${escrita.variable} ${serifa.variable}`}>
+    // suppressHydrationWarning: o script abaixo acrescenta a classe `js` no
+    // <html> antes de o React acordar, então o atributo diverge de propósito.
+    // Vale só para este elemento — o resto da árvore segue sendo conferido.
+    <html
+      lang="pt-BR"
+      className={`${escrita.variable} ${serifa.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: MARCA_JS }} />
+      </head>
       <body>{children}</body>
     </html>
   )

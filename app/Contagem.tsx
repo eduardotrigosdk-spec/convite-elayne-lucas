@@ -30,6 +30,11 @@ function faltam(alvo: number): Restante {
  *
  * Começa vazia e só preenche depois de montar: o servidor e o navegador nunca
  * calculariam o mesmo segundo, e o React reclamaria da diferença.
+ *
+ * Cada número tem como `key` o próprio valor. Quando o valor muda, o React
+ * troca o elemento em vez de reaproveitá-lo, e a animação de entrada do CSS
+ * toca de novo — é assim que o dígito "cai" a cada troca sem uma linha de
+ * código de animação aqui.
  */
 export default function Contagem({ quando }: { quando: string }) {
   const alvo = new Date(quando).getTime()
@@ -43,14 +48,17 @@ export default function Contagem({ quando }: { quando: string }) {
 
   return (
     <div className="contagem" role="timer" aria-live="off">
-      {UNIDADES.map(({ chave, rotulo }) => (
-        <div className="contagem__caixa" key={chave}>
-          <span className="contagem__n">
-            {r ? String(r[chave]).padStart(2, '0') : '--'}
-          </span>
-          <span className="contagem__r">{rotulo}</span>
-        </div>
-      ))}
+      {UNIDADES.map(({ chave, rotulo }) => {
+        const valor = r ? String(r[chave]).padStart(2, '0') : '--'
+        return (
+          <div className="contagem__caixa" key={chave}>
+            <span className="contagem__janela">
+              <span className="contagem__n" key={valor}>{valor}</span>
+            </span>
+            <span className="contagem__r">{rotulo}</span>
+          </div>
+        )
+      })}
     </div>
   )
 }
