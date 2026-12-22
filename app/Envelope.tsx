@@ -207,7 +207,7 @@ export default function Envelope() {
               <div className="carta__dentro">
                 <p className="carta__rotulo">Vamos nos casar</p>
                 <p className="carta__escrita">20 de março</p>
-                <p className="carta__rotulo carta__rotulo--fino">Sábado · 2027 · 17h30</p>
+                <p className="carta__rotulo carta__rotulo--fino">Sábado · 2027 · 14h30</p>
               </div>
               <Ramo className="carta__ramo" />
             </div>

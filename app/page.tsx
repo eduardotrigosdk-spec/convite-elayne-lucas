@@ -18,13 +18,13 @@ const NOIVO = 'Lucas Gabriel'
 
 // Com o fuso -03:00 declarado. Sem ele, quem abrisse de outro estado veria a
 // contagem regressiva errada.
-const QUANDO = '2027-03-20T17:30:00-03:00'
+const QUANDO = '2027-03-20T14:30:00-03:00'
 const DIA = 20
 const MES_N = 3            // março
 const MES = 'Março'
 const ANO = 2027
 const SEMANA = 'Sábado'
-const HORA = '17h30'
+const HORA = '14h30'
 
 const IGREJA = 'Paróquia Nossa Senhora da Conceição'
 const ENDERECO = 'Sen. Carlos Jereissati, Pacatuba — CE, 61800-000'
